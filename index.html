@@ -950,8 +950,19 @@ const SPLASH_MSGS={
   var nm='';
   try{var sv=JSON.parse(localStorage.getItem('dny2'));nm=((sv&&sv.name)||'').trim().split(/\s+/)[0];}catch(e){}
   var hl=document.getElementById('sp-hello');
-  if(hl)hl.textContent=word+(nm?', '+nm:'');
+  // Each greeting shows once a day. Hours before 5 belong to the previous night.
+  var d=new Date(Date.now()-5*60*60*1000);
+  var day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+  var seen=false;
+  try{seen=localStorage.getItem('dny-sp-seen-'+word)===day;}catch(e){}
   if(el)el.textContent=msg.replace(/^Good (morning|afternoon|evening|night)\.\s*/,'');
+  if(seen){
+    if(hl)hl.remove();
+    return;
+  }
+  // skipSplash saves this on tap, so a reload before the tap keeps the greeting.
+  document.getElementById('splash').setAttribute('data-greet',word+'|'+day);
+  if(hl)hl.textContent=word+(nm?', '+nm:'');
 })();
 </script>
 
@@ -5460,6 +5471,8 @@ function skipSplash(){
   if(splashDone)return;
   splashDone=true;
   const sp=$('splash');
+  const g=(sp.getAttribute('data-greet')||'').split('|');
+  if(g[1]){try{localStorage.setItem('dny-sp-seen-'+g[0],g[1]);}catch(e){}}
   sp.classList.add('hide');
   setTimeout(()=>{
     sp.style.display='none';
