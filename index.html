@@ -955,15 +955,14 @@ const SPLASH_MSGS={
   var day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
   var seen=false;
   try{seen=localStorage.getItem('dny-sp-seen-'+word)===day;}catch(e){}
+  if(el)el.textContent=msg.replace(/^Good (morning|afternoon|evening|night)\.\s*/,'');
   if(seen){
     if(hl)hl.remove();
-    if(el)el.remove();
     return;
   }
   // skipSplash saves this on tap, so a reload before the tap keeps the greeting.
   document.getElementById('splash').setAttribute('data-greet',word+'|'+day);
   if(hl)hl.textContent=word+(nm?', '+nm:'');
-  if(el)el.textContent=msg.replace(/^Good (morning|afternoon|evening|night)\.\s*/,'');
 })();
 </script>
 
