@@ -126,17 +126,6 @@ html.fonts-ok .sp-credit{animation:fade-in .5s ease forwards}
 .wn-card{background:var(--s1);border:1px solid var(--line);border-radius:22px;width:100%;max-width:420px;margin:0 auto;max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.28);animation:fade-in .25s ease}
 .wn-panel{display:flex;flex-direction:column;min-height:0;flex:1}
 .wn-card[data-view=main] #wn-hist,.wn-card[data-view=hist] #wn-main{display:none}
-.wn-card:not([data-view=teaser]) #wn-tease,.wn-card[data-view=teaser] .wn-panel{display:none}
-.wn-card[data-view=teaser]{background:#000;border-color:rgba(255,255,255,.14)}
-.wn-tease{position:relative;display:block;width:100%;height:min(420px,80dvh);background:#000;color:#fff;text-align:center}
-.wt{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);opacity:0;font-size:30px;font-weight:400;line-height:1.35}
-.wt small{display:block;margin-top:10px;font-size:17px;color:#9ED8BF}
-.wt1{animation:wt-pass 2.2s ease .2s both}
-.wt2{font-family:'Lora',Georgia,serif;font-size:26px;animation:wt-pass 2.8s ease 2.4s both}
-.wt3{font-weight:800;font-size:28px;letter-spacing:.03em;animation:fade-in .7s ease 5.2s forwards}
-.wt-tap{position:absolute;left:0;right:0;bottom:22px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);opacity:0;animation:fade-in .5s ease 1.2s forwards}
-@keyframes wt-pass{0%{opacity:0}20%,80%{opacity:1}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.wt{position:static;display:block;transform:none;opacity:1;animation:none;margin:34px 24px}.wt-tap{opacity:1;animation:none}}
 .wn-hero{display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(135deg,#d9eee3 0%,#f6efdc 60%,#e6f0e8 100%);padding:16px 4px 12px;flex-shrink:0}
 .wn-col{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 6px;border-left:1px solid rgba(30,43,37,.12)}
 .wn-col:first-child{border-left:0}
@@ -1660,12 +1649,6 @@ const SPLASH_MSGS={
 
 <div class="overlay" id="sh-whatsnew" data-act="overlay-close">
   <div class="wn-card" id="wn-card" data-view="main" role="dialog" aria-modal="true" aria-label="What is new">
-    <button class="wn-tease" id="wn-tease" data-act="wn-back" aria-label="Coming soon. Your 2026 DNY Wrapped arrives on 15 December. Stay tuned. Tap to continue.">
-      <span class="wt wt1">Coming soon...</span>
-      <span class="wt wt2">Your 2026 DNY Wrapped<small>15 December</small></span>
-      <span class="wt wt3">STAY TUNED</span>
-      <span class="wt-tap">Tap to continue</span>
-    </button>
     <div class="wn-panel" id="wn-main">
       <div class="wn-hero">
         <div class="wn-col"><b>Your year</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><rect x="26" y="14" width="48" height="72" rx="10" fill="#fff" stroke="#D9CFB8" stroke-width="2"/><path d="M50 30l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#3E8C70"/></svg></div>
@@ -4608,8 +4591,7 @@ function maybeWhatsNew(){
   let v=null;
   try{v=localStorage.getItem('dny-seen');}catch(e){}
   if(v===APP_VER)return;
-  // The teaser leads the popup until the wrapped opens.
-  wnView(TODAY_KEY<'2026-12-15'?'teaser':'main');
+  wnView('main');
   $('sh-whatsnew').classList.add('show');
   markSeen();
 }
