@@ -195,13 +195,12 @@ function slides(s){
 
   add('deep','<div class="wr-share"><canvas id="wr-canvas" width="1080" height="1500" role="img" aria-label="Your year summary card"></canvas></div>'
     +'<div class="wr-actions">'
-    +(s.top.length?'<button class="wr-opt" data-wr="names" role="switch" aria-checked="'+ST.names+'"><span>Show my top habits on the card</span><i></i></button>':'')
     +'<button class="wr-btn" data-wr="share">Share</button><button class="wr-btn ghost" data-wr="close">Finish</button></div>');
   return list;
 }
 
 // ----- share card -----
-const ST={open:false,i:0,list:[],s:null,names:false,blob:null,ver:0};
+const ST={open:false,i:0,list:[],s:null,blob:null,ver:0};
 
 function rounded(c,x,y,w,h,r){
   c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();
@@ -222,7 +221,7 @@ function drawCard(){
   const cv=$('wr-canvas');
   if(!cv)return;
   const c=cv.getContext('2d'),s=ST.s,W=1080;
-  const named=ST.names&&s.top.length;
+  const named=s.top.length>0;
   const H=named?1500:1180;
   cv.width=W;cv.height=H;
   const g=c.createLinearGradient(0,0,0,H);
@@ -295,7 +294,7 @@ function open(){
   recordToday();
   ST.s=stats(y);
   if(!ST.s.checkins){toast('Tick your first habit to unlock your wrapped.');return;}
-  ST.open=true;ST.names=false;ST.list=slides(ST.s);
+  ST.open=true;ST.list=slides(ST.s);
   root.classList.add('show');
   document.documentElement.classList.add('wr-on');
   show(0);
@@ -321,7 +320,6 @@ root.addEventListener('click',e=>{
     const a=b.dataset.wr;
     if(a==='close')close();
     else if(a==='share')shareCard();
-    else if(a==='names'){ST.names=!ST.names;b.setAttribute('aria-checked',String(ST.names));drawCard();}
     return;
   }
   if(ST.i===ST.list.length-1)return;

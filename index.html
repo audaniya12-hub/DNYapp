@@ -931,12 +931,6 @@ html.wr-on #sbfill{display:none}
 .wr-share{position:relative}
 .wr-share canvas{position:absolute;top:10px;bottom:10px;left:0;right:0;margin:auto;max-height:calc(100% - 20px)}
 .wr-actions{display:flex;flex-direction:column;gap:10px;flex-shrink:0}
-.wr-opt{display:flex;align-items:center;gap:12px;min-height:44px;font-size:14px}
-.wr-opt span{flex:1}
-.wr-opt i{width:46px;height:28px;border-radius:14px;background:rgba(255,255,255,.25);position:relative;flex-shrink:0}
-.wr-opt i::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s ease}
-.wr-opt[aria-checked=true] i{background:#3E8C70}
-.wr-opt[aria-checked=true] i::after{transform:translateX(18px)}
 .wr-btn{min-height:50px;border-radius:999px;background:#6FC3A0;color:#0E1714;font-size:16px;font-weight:600;text-align:center}
 .wr-btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
 .wr-card{display:flex;align-items:center;gap:12px;width:calc(100% - 36px);margin:14px 18px 0;padding:16px;border-radius:var(--r);color:#fff;background:linear-gradient(120deg,#101d38 0%,#2f6b55 62%,#c08a5e 100%);box-shadow:var(--glass-shadow)}
@@ -1662,7 +1656,7 @@ const SPLASH_MSGS={
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg><span>DNY Wrapped. Your year as a story. Find it on Today from 15 December to 31 January.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>Your numbers. See your join date, check ins, best day, streaks, freeze saves, top habits and best month.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Habit personality. DNY names your style from your own records.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8h16v-8"/><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/></svg><span>Share card. Habit names stay hidden unless you turn them on.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8h16v-8"/><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/></svg><span>Share card. It shows your numbers, habit personality and top 3 habits.</span></li>
         </ul>
       </div>
       <div class="wn-foot">
