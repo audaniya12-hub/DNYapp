@@ -126,6 +126,17 @@ html.fonts-ok .sp-credit{animation:fade-in .5s ease forwards}
 .wn-card{background:var(--s1);border:1px solid var(--line);border-radius:22px;width:100%;max-width:420px;margin:0 auto;max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.28);animation:fade-in .25s ease}
 .wn-panel{display:flex;flex-direction:column;min-height:0;flex:1}
 .wn-card[data-view=main] #wn-hist,.wn-card[data-view=hist] #wn-main{display:none}
+.wn-card:not([data-view=teaser]) #wn-tease,.wn-card[data-view=teaser] .wn-panel{display:none}
+.wn-card[data-view=teaser]{background:#000;border-color:rgba(255,255,255,.14)}
+.wn-tease{position:relative;display:block;width:100%;height:min(420px,80dvh);background:#000;color:#fff;text-align:center}
+.wt{position:absolute;left:24px;right:24px;top:50%;transform:translateY(-50%);opacity:0;font-size:30px;font-weight:400;line-height:1.35}
+.wt small{display:block;margin-top:10px;font-size:17px;color:#9ED8BF}
+.wt1{animation:wt-pass 2.2s ease .2s both}
+.wt2{font-family:'Lora',Georgia,serif;font-size:26px;animation:wt-pass 2.8s ease 2.4s both}
+.wt3{font-weight:800;font-size:28px;letter-spacing:.03em;animation:fade-in .7s ease 5.2s forwards}
+.wt-tap{position:absolute;left:0;right:0;bottom:22px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);opacity:0;animation:fade-in .5s ease 1.2s forwards}
+@keyframes wt-pass{0%{opacity:0}20%,80%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.wt{position:static;display:block;transform:none;opacity:1;animation:none;margin:34px 24px}.wt-tap{opacity:1;animation:none}}
 .wn-hero{display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(135deg,#d9eee3 0%,#f6efdc 60%,#e6f0e8 100%);padding:16px 4px 12px;flex-shrink:0}
 .wn-col{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 6px;border-left:1px solid rgba(30,43,37,.12)}
 .wn-col:first-child{border-left:0}
@@ -879,6 +890,74 @@ html.lock-on #lock{display:flex}
 .starter-d{display:block;font-size:12px;color:var(--t3);margin-top:2px}
 .starter-plus{width:34px;height:34px;border-radius:50%;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-line);display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;flex:none}
 .starter-own{width:100%;margin-top:8px;padding:12px;border:1.5px dashed var(--accent-line);border-radius:var(--r-sm);color:var(--accent);font-size:14px;font-weight:600;background:var(--accent-dim)}
+
+/* ===== DNY WRAPPED ===== */
+html.wr-on #sbfill{display:none}
+#wr{z-index:9100;flex-direction:column;align-items:stretch;color:#fff;touch-action:none;overflow:hidden;background:#101a33;padding:calc(var(--safe-top) + 12px) 18px calc(var(--safe-bot) + 14px)}
+#wr[data-sky=dawn]{color:#1E2B25;background:linear-gradient(180deg,#cfe6dc 0%,#f9e3c4 48%,#f4c1b4 72%,#b9c4e4 100%)}
+#wr[data-sky=morning]{color:#1E2B25;background:linear-gradient(180deg,#b9dcea 0%,#d9eee3 40%,#fbe3b8 70%,#cfe3d6 100%)}
+#wr[data-sky=noon]{background:linear-gradient(180deg,#1f5a62 0%,#2f6b55 45%,#4f9078 72%,#24504a 100%)}
+#wr[data-sky=sunset]{background:linear-gradient(180deg,#4b4a82 0%,#9a5f86 40%,#c97862 68%,#4a4272 100%)}
+#wr[data-sky=dusk]{background:linear-gradient(180deg,#27305f 0%,#5a4d82 45%,#a8647a 72%,#2c2d58 100%)}
+#wr[data-sky=evening]{background:linear-gradient(180deg,#111f3d 0%,#1d4a52 55%,#2f6b55 78%,#14283a 100%)}
+#wr[data-sky=twilight]{background:linear-gradient(180deg,#171a40 0%,#3b3470 50%,#6d4f86 74%,#171d3c 100%)}
+#wr[data-sky=night]{background:radial-gradient(90% 34% at 50% 68%,rgba(111,195,160,.34),transparent 70%),linear-gradient(180deg,#070d1c 0%,#101d38 55%,#16383a 80%,#0b1624 100%)}
+#wr[data-sky=deep]{background:linear-gradient(180deg,#060b17 0%,#0e1a2b 60%,#122a29 100%)}
+.wr-stars{position:absolute;inset:0;pointer-events:none;opacity:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 15%,#fff,transparent),radial-gradient(2px 2px at 85% 42%,#cfe,transparent),radial-gradient(1px 1px at 40% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 8% 62%,#fff,transparent),radial-gradient(1px 1px at 55% 48%,#fff,transparent);background-size:230px 310px}
+#wr[data-sky=evening] .wr-stars,#wr[data-sky=twilight] .wr-stars{opacity:.45}
+#wr[data-sky=night] .wr-stars,#wr[data-sky=deep] .wr-stars{opacity:.85}
+.wr-top{position:relative;display:flex;align-items:center;gap:10px;width:100%;max-width:480px;margin:0 auto}
+.wr-bars{flex:1;display:flex;gap:5px}
+.wr-bars i{flex:1;height:5px;border-radius:3px;background:currentColor;opacity:.28}
+.wr-bars i.on{opacity:1}
+.wr-x{width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px}
+.wr-stage{position:relative;flex:1;min-height:0;width:100%;max-width:440px;margin:0 auto;display:flex}
+.wr-slide{flex:1;min-height:0;display:flex;flex-direction:column;text-align:center;animation:sp-in .45s ease both}
+.wr-h{font-family:'Lora',Georgia,serif;font-size:clamp(24px,7.4vw,31px);font-weight:700;line-height:1.25;margin-top:min(6vh,52px);overflow-wrap:anywhere}
+.wr-mid{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.wr-lbl{font-size:17px;line-height:1.5;max-width:320px;margin:6px auto}
+.wr-foot{font-size:17px;line-height:1.5;max-width:320px;margin:0 auto 18px}
+.wr-pill,.wr-row,.wr-glyph{background:rgba(255,255,255,.17);border:1px solid rgba(255,255,255,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 10px 30px rgba(0,0,0,.14);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
+#wr[data-sky=dawn] .wr-pill,#wr[data-sky=dawn] .wr-glyph,#wr[data-sky=morning] .wr-pill{background:rgba(255,255,255,.46);border-color:rgba(255,255,255,.8)}
+.wr-pill{width:100%;max-width:310px;border-radius:999px;padding:24px 22px;font-size:24px;overflow-wrap:anywhere}
+.wr-pill b{font-family:'Lora',Georgia,serif;font-size:36px;font-weight:700}
+.wr-pill.big b{font-size:40px}
+.wr-pill b{display:inline-block}
+.wr-pill.long b{font-size:clamp(26px,8vw,32px)}
+.wr-const{width:100%;max-width:340px}
+.wr-const path{fill:none;stroke:rgba(255,255,255,.4);stroke-width:1}
+.wr-const circle{fill:#fff}
+.wr-pill.top{border-radius:90px 90px 18px 18px}
+.wr-pill.bottom{border-radius:18px 18px 90px 90px}
+.wr-row{width:100%;max-width:330px;border-radius:999px;display:flex;align-items:center;gap:12px;padding:14px 20px 14px 14px;text-align:left}
+.wr-row i{flex-shrink:0;width:40px;height:40px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(7,13,28,.55);font-style:normal;font-family:'Lora',Georgia,serif;font-weight:700}
+.wr-row span{flex:1;min-width:0;font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.wr-row em{font-style:normal;font-size:14px;opacity:.85}
+.wr-glyph{width:150px;height:150px;border-radius:44px;display:flex;align-items:center;justify-content:center;font-size:76px;margin-bottom:8px}
+.wr-glyph .ic{stroke-width:1.4}
+.wr-name{font-family:'Lora',Georgia,serif;font-size:30px;font-weight:700;line-height:1.2}
+.wr-end{margin-bottom:24px}
+.wr-share{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px 0}
+.wr-share canvas{display:block;max-width:100%;max-height:100%;border-radius:18px;border:1px solid rgba(255,255,255,.25)}
+.wr-share{position:relative}
+.wr-share canvas{position:absolute;top:10px;bottom:10px;left:0;right:0;margin:auto;max-height:calc(100% - 20px)}
+.wr-actions{display:flex;flex-direction:column;gap:10px;flex-shrink:0}
+.wr-opt{display:flex;align-items:center;gap:12px;min-height:44px;font-size:14px}
+.wr-opt span{flex:1}
+.wr-opt i{width:46px;height:28px;border-radius:14px;background:rgba(255,255,255,.25);position:relative;flex-shrink:0}
+.wr-opt i::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s ease}
+.wr-opt[aria-checked=true] i{background:#3E8C70}
+.wr-opt[aria-checked=true] i::after{transform:translateX(18px)}
+.wr-btn{min-height:50px;border-radius:999px;background:#6FC3A0;color:#0E1714;font-size:16px;font-weight:600;text-align:center}
+.wr-btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45)}
+.wr-card{display:flex;align-items:center;gap:12px;width:calc(100% - 36px);margin:14px 18px 0;padding:16px;border-radius:var(--r);color:#fff;background:linear-gradient(120deg,#101d38 0%,#2f6b55 62%,#c08a5e 100%);box-shadow:var(--glass-shadow)}
+.wr-card b{display:block;font-family:'Lora',Georgia,serif;font-size:16px}
+.wr-card small{display:block;font-size:12px;opacity:.85}
+.wr-card>span:nth-child(2){flex:1}
+.wr-card-ic{font-size:24px;display:flex}
+.wr-card em{font-style:normal;font-size:22px}
+@media (max-height:700px){.wr-h{margin-top:10px;font-size:23px}.wr-pill{padding:16px}.wr-pill b,.wr-pill.big b,.wr-pill.long b{font-size:28px}.wr-glyph{width:110px;height:110px;font-size:56px}.wr-mid{gap:8px}.wr-lbl,.wr-foot{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.wr-slide{animation:none}}
 </style>
 </head>
 <body>
@@ -1581,21 +1660,26 @@ const SPLASH_MSGS={
 
 <div class="overlay" id="sh-whatsnew" data-act="overlay-close">
   <div class="wn-card" id="wn-card" data-view="main" role="dialog" aria-modal="true" aria-label="What is new">
+    <button class="wn-tease" id="wn-tease" data-act="wn-back" aria-label="Coming soon. Your 2026 DNY Wrapped arrives on 15 December. Stay tuned. Tap to continue.">
+      <span class="wt wt1">Coming soon...</span>
+      <span class="wt wt2">Your 2026 DNY Wrapped<small>15 December</small></span>
+      <span class="wt wt3">STAY TUNED</span>
+      <span class="wt-tap">Tap to continue</span>
+    </button>
     <div class="wn-panel" id="wn-main">
       <div class="wn-hero">
-        <div class="wn-col"><b>App lock</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><rect x="26" y="14" width="48" height="72" rx="10" fill="#fff" stroke="#D9CFB8" stroke-width="2"/><path d="M42 48v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#3E8C70" stroke-width="3.5"/><rect x="37" y="48" width="26" height="18" rx="4" fill="#3E8C70"/><circle cx="50" cy="57" r="3" fill="#fff"/><circle cx="39" cy="76" r="2.5" fill="#E7F1EC"/><circle cx="46" cy="76" r="2.5" fill="#E7F1EC"/><circle cx="54" cy="76" r="2.5" fill="#E7F1EC"/><circle cx="61" cy="76" r="2.5" fill="#E7F1EC"/></svg></div>
-        <div class="wn-col"><b>Past days</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><rect x="26" y="14" width="48" height="72" rx="10" fill="#fff" stroke="#D9CFB8" stroke-width="2"/><circle cx="35.0" cy="34" r="2.4" fill="#3E8C70"/><circle cx="40.1" cy="34" r="2.4" fill="#3E8C70"/><circle cx="45.2" cy="34" r="2.4" fill="#3E8C70"/><circle cx="50.3" cy="34" r="2.4" fill="#3E8C70"/><circle cx="55.4" cy="34" r="2.4" fill="#3E8C70"/><circle cx="60.5" cy="34" r="2.4" fill="#E7F1EC"/><circle cx="65.6" cy="34" r="2.4" fill="#E7F1EC"/><rect x="33" y="46" width="34" height="10" rx="4" fill="#E7F1EC"/><rect x="33" y="61" width="34" height="10" rx="4" fill="#3E8C70"/><polyline points="38 66 41 69 47 63" fill="none" stroke="#fff" stroke-width="2"/></svg></div>
-        <div class="wn-col"><b>Start easy</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><rect x="26" y="14" width="48" height="72" rx="10" fill="#fff" stroke="#D9CFB8" stroke-width="2"/><rect x="33" y="24" width="34" height="12" rx="5" fill="#E7F1EC"/><circle cx="60" cy="30" r="4" fill="#3E8C70"/><rect x="33" y="42" width="34" height="12" rx="5" fill="#E7F1EC"/><circle cx="60" cy="48" r="4" fill="#3E8C70"/><rect x="33" y="60" width="34" height="12" rx="5" fill="#E7F1EC"/><circle cx="60" cy="66" r="4" fill="#3E8C70"/></svg></div>
+        <div class="wn-col"><b>Your year</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><rect x="26" y="14" width="48" height="72" rx="10" fill="#fff" stroke="#D9CFB8" stroke-width="2"/><path d="M50 30l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#3E8C70"/></svg></div>
+        <div class="wn-col"><b>Your type</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><rect x="26" y="14" width="48" height="72" rx="10" fill="#fff" stroke="#D9CFB8" stroke-width="2"/><circle cx="50" cy="46" r="15" fill="#E7F1EC"/><path d="M43 53c0-12 8-16 16-16 0 11-5 17-16 16z" fill="#3E8C70"/><rect x="36" y="68" width="28" height="6" rx="3" fill="#3E8C70"/></svg></div>
+        <div class="wn-col"><b>Share card</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><rect x="26" y="14" width="48" height="72" rx="10" fill="#fff" stroke="#D9CFB8" stroke-width="2"/><rect x="34" y="24" width="32" height="14" rx="4" fill="#3E8C70"/><rect x="34" y="43" width="14" height="14" rx="4" fill="#E7F1EC"/><rect x="52" y="43" width="14" height="14" rx="4" fill="#E7F1EC"/><rect x="34" y="65" width="32" height="10" rx="5" fill="#3E8C70"/></svg></div>
       </div>
       <div class="wn-body">
-        <div class="wn-ver">Update 16 Nov 2026 · Latest</div>
-        <h2 class="wn-h">Lock your app and fix your days</h2>
+        <div class="wn-ver">Update Dec 2026 · Latest</div>
+        <h2 class="wn-h">See your year with DNY</h2>
         <ul class="wn-items">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>App lock. Turn on a 4 or 6 digit PIN in You. DNY asks for it every time you open the app. Forgot your PIN? Your account password sets a new one.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>Edit past days. Fix or fill in the last 7 days from Progress. Your streak and score update like a live check in.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Starter habits. A new account with no habits now shows three easy habits to tap and add.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg><span>Delete account. Remove your account and cloud data from You. Your password is needed.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span>One place for missed habits. The Yesterday evening card is gone. Use Edit on any of the last 7 days in Progress, including yesterday.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg><span>DNY Wrapped. Your year as a story. Find it on Today from 15 December to 31 January.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>Your numbers. See your join date, check ins, best day, streaks, freeze saves, top habits and best month.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Habit personality. DNY names your style from your own records.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8h16v-8"/><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/></svg><span>Share card. Habit names stay hidden unless you turn them on.</span></li>
         </ul>
       </div>
       <div class="wn-foot">
@@ -1608,6 +1692,7 @@ const SPLASH_MSGS={
       <div class="wn-body">
         <h2 class="wn-h" style="margin-bottom:6px">Release history</h2>
         <div class="wn-ver">Earlier updates to DNY.</div>
+        <div class="wn-vh">Update 16 Nov 2026, lock your app and fix your days</div><ul class="wn-bul"><li>App lock. Turn on a 4 or 6 digit PIN in You. DNY asks for it every time you open the app. Forgot your PIN? Your account password sets a new one.</li><li>Edit past days. Fix or fill in the last 7 days from Progress. Your streak and score update like a live check in.</li><li>Starter habits. A new account with no habits now shows three easy habits to tap and add.</li><li>Delete account. Remove your account and cloud data from You. Your password is needed.</li><li>One place for missed habits. The Yesterday evening card is gone. Use Edit on any of the last 7 days in Progress, including yesterday.</li></ul>
         <div class="wn-vh">Update 15 Nov 2026, swipe to move around</div><ul class="wn-bul"><li>Swipe between tabs. Swipe left or right to move between Today, Progress, Sharing and You.</li><li>Swipe down to close. Manage habits, Name and my why, Appearance, Notifications, Rest days, Cloud sync and Backup now close with a swipe down.</li><li>Back to Today. On You, pull down from the top to go straight to Today.</li><li>Plan swipe fixed. Swipe right now works anywhere on Plan, even over the text boxes.</li><li>Sharing order. Highlights now sit at the bottom of Sharing.</li></ul>
         <div class="wn-vh">Update 15 Nov 2026, refresh and swipe back</div><ul class="wn-bul"><li>Pull to refresh. Pull any screen down to check for updates, sync and redraw.</li><li>Swipe right to go back from Focus, Plan and Settings.</li><li>Focus and Plan moved to the bottom of Today. The streak header scrolls away. Remember your why left Today.</li><li>Status bar. Light mode now shows dark time and signal.</li></ul><div class="wn-vh">Update 15 Nov 2026, new Today</div><ul class="wn-bul"><li>New header with your streak and week. Ticks mark the days you did a habit.</li><li>Greeting on open. It shows when you open the app.</li><li>Focus and Plan became shortcuts. Your profile became the You tab.</li></ul><div class="wn-vh">Update 15 Nov 2026, bottom bar</div><ul class="wn-bul"><li>Floating bar. The tab bar floats just above the home indicator, with your habits showing behind it.</li><li>Full screen. New iPhone installs fill the screen to the bottom edge.</li><li>Clear scrolling. The last item on every screen stops just above the bar.</li></ul><div class="wn-vh">Update 13 Nov 2026</div><ul class="wn-bul"><li>Settings. Open it from your Profile to report a bug, contact support, rate DNY and share the app.</li><li>Notifications. Reminders in your Profile now has a new name.</li><li>Pause during menstruation. Women can pause from the Progress tab. Your streak stays safe and no freeze is used.</li><li>Gender. Pick male or female once. DNY shows options that fit you.</li></ul><div class="wn-vh">Update 12 Nov 2026</div><ul class="wn-bul"><li>Streak freezes. You get 2 each week. A freeze covers a missed day while a streak runs. They refill every Monday.</li><li>Streak alerts at 9 pm, 10 pm and 11 pm if you have not checked in.</li><li>A weekly report notification every Monday at 8:00 am.</li><li>Sharing. Invite friends and family with a code. See their streaks and daily progress, and build shared habits.</li></ul><div class="wn-vh">Update 29 Oct 2026</div><ul class="wn-bul"><li>Reminders on the Plan page, like the iPhone Reminders app, with Today, Scheduled, All and Urgent views.</li><li>Your reminders sync through cloud sync.</li></ul><div class="wn-vh">Update 22 Oct 2026</div><ul class="wn-bul"><li>An Afternoon section on Today, with a part of the day picker for each habit.</li><li>A quiet rhythm card on Progress. It shows your last 7 days with a short note for the day.</li></ul>
       </div>
@@ -1846,7 +1931,7 @@ function load(){
 let S=load();
 LAST_SIG=canon(S);
 
-const DEF={history:{},catlog:{},hlog:{},focusLog:{},checked:{},partial:{},skipped:{},off:{},frozen:{},alerts:{streak:true,report:true},share:{on:false,streak:true,score:true},offDays:[],pauses:[],gender:'',todayDate:'',sessions:[],focusTotal:0,journal:[],rems:[],plan:{},name:'',why:'',avatar:'',onboarded:false};
+const DEF={history:{},catlog:{},hlog:{},focusLog:{},checked:{},partial:{},skipped:{},off:{},frozen:{},alerts:{streak:true,report:true},share:{on:false,streak:true,score:true},offDays:[],pauses:[],gender:'',todayDate:'',sessions:[],focusTotal:0,journal:[],rems:[],plan:{},name:'',why:'',avatar:'',joined:'',onboarded:false};
 
 const AT_RE=/^([01]\d|2[0-3]):[0-5]\d$/;
 const DATE_RE=/^\d{4}-\d{2}-\d{2}$/;
@@ -1892,6 +1977,7 @@ function migrate(){
     const w=S.habits.find(h=>h.id==='workout');
     if(w&&oldWorkoutDays&&oldWorkoutDays.length)w.days=oldWorkoutDays.slice();
   }
+  if(S.joined&&!/^\d{4}-\d{2}-\d{2}$/.test(S.joined))S.joined='';
   S.habits=S.habits.map(normHabit).filter(Boolean);
   ['checked','partial','skipped'].forEach(m=>{
     Object.keys(S[m]).forEach(id=>{if(!S[m][id])delete S[m][id];});
@@ -3430,6 +3516,8 @@ function mergeStates(local,remote,first){
     });
   });
   out.rems=Object.keys(byId).sort().map(k=>clone(byId[k]));
+  // The earliest join date wins.
+  out.joined=[local.joined,remote.joined].filter(Boolean).sort()[0]||'';
   out.focusTotal=Math.max(+local.focusTotal||0,+remote.focusTotal||0);
   // Today's ticks belong to whichever side holds the later day.
   if(older.todayDate&&(!newer.todayDate||older.todayDate>newer.todayDate)){
@@ -4510,7 +4598,7 @@ function arrangeMove(id,dir){
 }
 
 // ===== APP TOUR AND WHAT'S NEW =====
-const APP_VER='2026-11-16.2';
+const APP_VER='2026-12-05.1';
 function markSeen(){try{localStorage.setItem('dny-seen',APP_VER);}catch(e){}}
 function wnView(v){
   $('wn-card').dataset.view=v;
@@ -4520,7 +4608,8 @@ function maybeWhatsNew(){
   let v=null;
   try{v=localStorage.getItem('dny-seen');}catch(e){}
   if(v===APP_VER)return;
-  wnView('main');
+  // The teaser leads the popup until the wrapped opens.
+  wnView(TODAY_KEY<'2026-12-15'?'teaser':'main');
   $('sh-whatsnew').classList.add('show');
   markSeen();
 }
@@ -5509,5 +5598,6 @@ document.addEventListener('visibilitychange',()=>{
 lkInit();
 registerSW();
 </script>
+<script src="./wrapped.js"></script>
 </body>
 </html>

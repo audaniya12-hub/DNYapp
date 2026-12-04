@@ -1,5 +1,5 @@
-const CACHE = 'dny-v42';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.png'];
+const CACHE = 'dny-v43';
+const ASSETS = ['./', './index.html', './wrapped.js', './manifest.json', './icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
