@@ -872,12 +872,10 @@ html.lock-on #lock{display:flex}
 .de-seg button.on{background:var(--accent-dim);border-color:var(--accent-line);color:var(--accent)}
 .starter{margin:18px 18px 0;padding:16px}
 .starter-t{font-size:16px;font-weight:600}
-.starter-s{font-size:12.5px;color:var(--t2);margin:4px 0 10px;line-height:1.5}
-.starter-row{width:100%;display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);text-align:left;min-height:var(--tap)}
-.starter-main{flex:1;min-width:0}
-.starter-n{display:block;font-size:14.5px;font-weight:600}
-.starter-d{display:block;font-size:12px;color:var(--t3);margin-top:2px}
-.starter-plus{width:34px;height:34px;border-radius:50%;background:var(--accent-dim);color:var(--accent);border:1px solid var(--accent-line);display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;flex:none}
+.starter-s{font-size:12.5px;color:var(--t2);margin:4px 0 0;line-height:1.5}
+#pick-st,.starter-foot{margin:0 18px}
+#pick-st .sheet-lbl:first-child{margin-top:20px}
+.starter-foot .starter-own{text-align:center}
 .starter-own{width:100%;margin-top:8px;padding:12px;border:1.5px dashed var(--accent-line);border-radius:var(--r-sm);color:var(--accent);font-size:14px;font-weight:600;background:var(--accent-dim)}
 
 /* ===== DNY WRAPPED ===== */
@@ -1115,7 +1113,7 @@ const SPLASH_MSGS={
       <div class="ob-logo">DNY</div>
       <div class="ob-prog"><div class="ob-pip on"></div><div class="ob-pip on"></div><div class="ob-pip on"></div><div class="ob-pip"></div><div class="ob-pip"></div></div>
       <div class="ob-title">Choose your habits</div>
-      <div class="ob-sub">Tick the habits you want. Essential ones are ticked for you. You can add or change habits any time.</div>
+      <div class="ob-sub">Tick the habits you want. You can add or change habits any time.</div>
       <div class="btn-row" style="margin-bottom:10px">
         <button class="sheet-btn soft" style="margin-top:0" data-act="pick-all" data-ctx="ob">Select all</button>
         <button class="sheet-btn soft" style="margin-top:0" data-act="pick-none" data-ctx="ob">Clear</button>
@@ -1903,6 +1901,26 @@ const DEFAULT_HABITS=[
   {id:'plan-tmr',title:'Plan Tomorrow',sub:'Before sleep',cat:'life',tier:'core',time:'evening',auto:'plan'},
 ];
 
+// Suggested to new users and on an empty Today. Nothing is ticked for them.
+// Ids match DEFAULT_HABITS, so the Suggested habits sheet never offers the same habit twice.
+const NEW_USER_HABITS=[
+  {id:'adhkar-e',title:'Evening Adhkar',sub:'Before or after Maghrib',cat:'faith',tier:'core',time:'evening'},
+  {id:'quran',title:'Read Quran',sub:'15 mins',cat:'faith',tier:'core',time:'any'},
+  {id:'mulk',title:'Surah Al-Mulk',sub:'Before sleep',cat:'faith',tier:'core',time:'evening'},
+  {id:'adhkar-m',title:'Morning Adhkar',sub:'After Fajr',cat:'faith',tier:'core',time:'morning'},
+  {id:'nafl',title:'Nafl / Tahajjud',sub:'Night prayer',cat:'faith',tier:'bonus',time:'evening'},
+  {id:'read',title:'Read',sub:'10 to 15 min',cat:'mind',tier:'core',time:'afternoon'},
+  {id:'workout',title:'Workout',sub:'On your training days',cat:'body',tier:'core',time:'any'},
+  {id:'shutdown',title:'Evening Shutdown',sub:'Phone off and sleep on time',cat:'body',tier:'core',time:'evening'},
+  {id:'stretch',title:'Stretch',sub:'Daily',cat:'body',tier:'standard',time:'any'},
+  {id:'journal',title:'Daily Journal',sub:'A few lines',cat:'mental',tier:'standard',time:'evening',auto:'journal'},
+  {id:'gratitude',title:'Gratitude Practice',sub:'3 things',cat:'mental',tier:'standard',time:'evening'},
+  {id:'no-phone',title:'No Phone First 30m',sub:'After waking',cat:'life',tier:'core',time:'morning'},
+  {id:'clean',title:'Clean Space',sub:'Daily',cat:'life',tier:'standard',time:'any'},
+  {id:'plan-tmr',title:'Plan Tomorrow',sub:'Before sleep',cat:'life',tier:'core',time:'evening',auto:'plan'},
+  {id:'cold',title:'Cold Shower',sub:'Start of the day',cat:'life',tier:'core',time:'morning'},
+];
+
 // ===== ICONS =====
 const ICONS={"flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>", "pencil": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/>", "user": "<path d=\"M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2\"/><circle cx=\"12\" cy=\"7\" r=\"4\"/>", "contrast": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3a9 9 0 0 1 0 18z\" fill=\"currentColor\"/>", "bell": "<path d=\"M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9\"/><path d=\"M13.73 21a2 2 0 0 1-3.46 0\"/>", "trash": "<path d=\"M3 6h18\"/><path d=\"M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6\"/><path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2\"/>", "cloud": "<path d=\"M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z\"/>", "swap": "<path d=\"M7 4v16\"/><path d=\"M3 8l4-4 4 4\"/><path d=\"M17 20V4\"/><path d=\"M13 16l4 4 4-4\"/>", "chev": "<path d=\"M6 9l6 6 6-6\"/>", "leaf": "<path d=\"M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z\"/><path d=\"M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12\"/>", "calendar": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M8 2v4\"/><path d=\"M3 10h18\"/>", "moon": "<path d=\"M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z\"/>", "checkc": "<path d=\"M22 11.08V12a10 10 0 1 1-5.93-9.14\"/><path d=\"M22 4L12 14.01l-3-3\"/>", "book": "<path d=\"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z\"/><path d=\"M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z\"/>", "hourglass": "<path d=\"M5 22h14\"/><path d=\"M5 2h14\"/><path d=\"M17 22v-4.17a2 2 0 0 0-.59-1.41L12 12l-4.41 4.42A2 2 0 0 0 7 17.83V22\"/><path d=\"M7 2v4.17a2 2 0 0 0 .59 1.41L12 12l4.41-4.42A2 2 0 0 0 17 6.17V2\"/>", "star": "<path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/>", "bolt": "<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>"};
 ICONS.more='<circle cx="5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="19" cy="12" r="1.4" fill="currentColor"/>';
@@ -2317,9 +2335,11 @@ function buildTaskList(){
   const root=$('task-root');
   const all=activeHabits(TODAY_KEY);
   if(!S.habits.length){
-    root.innerHTML='<div class="card starter"><div class="starter-t">Start with one small habit</div><div class="starter-s">Tap a habit to add it. You can change or remove it any time.</div>'
-      +STARTERS.map(x=>'<button class="starter-row" data-act="starter-add" data-id="'+x.id+'"><span class="starter-main"><span class="starter-n">'+esc(x.title)+'</span><span class="starter-d">'+esc(x.sub+' · '+TIME_LBL[x.time])+'</span></span><span class="starter-plus" aria-hidden="true">+</span></button>').join('')
+    root.innerHTML='<div class="card starter"><div class="starter-t">Choose your habits</div><div class="starter-s">Tick the habits you want, then add them. You can change or remove them any time.</div></div>'
+      +'<div id="pick-st"></div>'
+      +'<div class="starter-foot"><button class="sheet-btn" id="st-add" data-act="st-add">Add selected</button>'
       +'<button class="starter-own" data-act="habit-new">Create your own habit</button></div>';
+    renderPicker('st');
     return;
   }
   if(!all.length){
@@ -3137,9 +3157,9 @@ function saveReflection(){
 }
 
 // ===== HABIT PICKER (new users and suggested habits) =====
-const PICK={ob:new Set(),sg:new Set()};
+const PICK={ob:new Set(),st:new Set(),sg:new Set()};
 function pickList(ctx){
-  if(ctx==='ob')return DEFAULT_HABITS;
+  if(ctx==='ob'||ctx==='st')return NEW_USER_HABITS;
   const have=new Set(S.habits.map(h=>h.id));
   return DEFAULT_HABITS.filter(h=>!have.has(h.id));
 }
@@ -3167,7 +3187,7 @@ function updatePickUI(ctx){
     const b=$('ob-pick-btn');
     if(b)b.textContent=n?'Continue with '+n+(n===1?' habit':' habits'):'Continue without habits';
   }else{
-    const b=$('sg-add');
+    const b=$(ctx+'-add');
     if(b){b.disabled=!n;b.textContent=n?'Add '+n+(n===1?' habit':' habits'):'Add selected';}
   }
 }
@@ -3177,22 +3197,22 @@ function pickToggle(el){
   el.querySelector('.sel-chk').classList.toggle('on',PICK[ctx].has(id));
   updatePickUI(ctx);
 }
-function addSuggested(){
-  const ids=PICK.sg;
+function addPicked(ctx){
+  const ids=PICK[ctx];
   if(!ids.size)return;
   const have=new Set(S.habits.map(h=>h.id));
   let n=0;
-  DEFAULT_HABITS.forEach(d=>{
+  pickList(ctx).forEach(d=>{
     if(ids.has(d.id)&&!have.has(d.id)){const h=normHabit(clone(d));if(h){S.habits.push(h);n++;}}
   });
-  PICK.sg.clear();
+  ids.clear();
   recordToday();
-  closeSheet('sh-suggest');
+  if(ctx==='sg')closeSheet('sh-suggest');
   renderManage();renderToday();renderFocus();renderProfile();
   toast(n+(n===1?' habit added':' habits added'));
 }
 function startPicker(){
-  PICK.ob=new Set(DEFAULT_HABITS.filter(h=>h.tier==='core').map(h=>h.id));
+  PICK.ob=new Set();
   renderPicker('ob');
 }
 
@@ -4680,24 +4700,6 @@ function tourEnd(){
   markSeen();
 }
 
-// ===== STARTER HABITS =====
-// Shown when a person has no habits. One tap adds the habit.
-const STARTERS=[
-  {id:'st-water',title:'Drink water',sub:'8 glasses',cat:'body',tier:'standard',time:'any',easy:'2 glasses'},
-  {id:'st-read',title:'Read 10 minutes',sub:'Any book',cat:'mind',tier:'standard',time:'evening',easy:'2 pages'},
-  {id:'st-walk',title:'Walk 20 minutes',sub:'Outside if you can',cat:'body',tier:'standard',time:'afternoon',easy:'5 minutes'}
-];
-function addStarter(id){
-  const d=STARTERS.find(x=>x.id===id);
-  if(!d||S.habits.some(h=>h.id===id))return;
-  const h=normHabit(clone(d));
-  if(!h)return;
-  S.habits.push(h);
-  recordToday();
-  renderToday();renderFocus();renderProfile();
-  toast(h.title+' added');
-}
-
 // ===== PAST DAYS =====
 // The last 7 days can be filled in or fixed. A day is rebuilt from its habit record, so streaks and scores
 // change the same way as a live check in. Today is changed on the Today tab.
@@ -5034,7 +5036,6 @@ function pickGender(g){
   maybeWhatsNew();
 }
 const ACTIONS={
-  'starter-add':el=>addStarter(el.dataset.id),
   'day-open':el=>openDay(el.dataset.k),
   'day-mark':el=>dayMark(el.dataset.id,+el.dataset.v),
   'lock-key':el=>lkKey(el.dataset.k),
@@ -5090,9 +5091,10 @@ const ACTIONS={
   'pick-toggle':pickToggle,
   'pick-all':el=>{const c=el.dataset.ctx;pickList(c).forEach(h=>PICK[c].add(h.id));renderPicker(c);},
   'pick-none':el=>{const c=el.dataset.ctx;PICK[c].clear();renderPicker(c);},
-  'sg-add':addSuggested,
+  'sg-add':()=>addPicked('sg'),
+  'st-add':()=>addPicked('st'),
   'ob-pick':()=>{
-    S.habits=DEFAULT_HABITS.filter(h=>PICK.ob.has(h.id)).map(h=>normHabit(clone(h))).filter(Boolean);
+    S.habits=NEW_USER_HABITS.filter(h=>PICK.ob.has(h.id)).map(h=>normHabit(clone(h))).filter(Boolean);
     S.checked={};
     save();
     obStep(S.habits.some(h=>h.id==='workout')?3:4);
