@@ -81,7 +81,7 @@ begin
     perform net.http_post(
       url := 'https://dnyapp.vercel.app/api/send-reminders',
       body := jsonb_build_object('items', items),
-      headers := jsonb_build_object('Content-Type', 'application/json', 'Authorization', 'Bearer REPLACE_WITH_CRON_SECRET'),
+      headers := jsonb_build_object('Content-Type', 'application/json', 'Authorization', 'Bearer ' || (select decrypted_secret from vault.decrypted_secrets where name = 'dny_send_token')),
       timeout_milliseconds := 15000
     );
   end if;

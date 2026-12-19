@@ -6,7 +6,8 @@
 // Environment variables (set in Vercel, never in the repo):
 //   VAPID_PUBLIC   public key, 65 bytes, base64url
 //   VAPID_PRIVATE  private key, 32 bytes, base64url
-//   CRON_SECRET    shared secret the scheduler sends as a Bearer token
+//   CRON_SECRET    shared secret the scheduler sends as a Bearer token. The same value is
+//                  stored in Supabase Vault under the name dny_send_token
 //   VAPID_SUBJECT  optional, a mailto: or https: address for this sender
 
 const crypto = require('crypto');
