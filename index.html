@@ -1741,7 +1741,7 @@ const SPLASH_MSGS={
         <div class="wn-ver">Update Jan 2027 · Latest</div>
         <h2 class="wn-h">Your progress, at a glance</h2>
         <ul class="wn-items">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/></svg><span>Summary cards in You. Streak, check ins, this month and strength.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/></svg><span>Summary cards in You. Streak, date joined, this month and strength.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 8 5-3 5 3-2-8"/></svg><span>Monthly challenge. Get 20 good days to earn a badge.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"/></svg><span>League in Sharing. It opens when 15 people have a 3 day streak. League members see your first name and weekly score.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg><span>Settings icon beside You. Customise and Your data moved there.</span></li>
@@ -3478,15 +3478,13 @@ function onAvatar(input){
 const GOOD_DAY=80,BADGE_DAYS=20;
 const BADGE_COL=['#C9A45C','#5F9EA8','#6E9E5A','#B0788A','#7C86B8','#C28A5E','#4F9B80','#8F7BA8','#A0935A','#B9725F','#6B8CAE','#2F6B55'];
 function summaryStats(){
-  let checks=0;
-  Object.values(S.hlog).forEach(d=>Object.values(d||{}).forEach(v=>{if(v===1||v===2)checks++;}));
   // Today counts only once something is ticked, so a new morning does not pull the numbers down.
   const counts=k=>S.history[k]!=null&&(k<TODAY_KEY||S.history[k]>0);
   const month=Object.keys(S.history).filter(k=>k.slice(0,7)===TODAY_KEY.slice(0,7)&&counts(k));
   const rate=month.length?Math.round(month.reduce((t,k)=>t+S.history[k],0)/month.length):0;
   const days=lastKeys(30).filter(counts);
   const strength=days.length?Math.round(days.filter(k=>S.history[k]>0).length/days.length*100):0;
-  return {streak:calcStreaks().cur,checks,rate,strength};
+  return {streak:calcStreaks().cur,rate,strength};
 }
 function goodDays(m){return Object.keys(S.history).filter(k=>k.slice(0,7)===m&&S.history[k]>=GOOD_DAY).length;}
 function badgeSvg(col,earned){
@@ -3495,7 +3493,11 @@ function badgeSvg(col,earned){
 }
 function renderSummary(){
   const st=summaryStats();
-  $('sum-grid').innerHTML=[[st.streak,'Day streak'],[st.checks,'Total check ins'],[st.rate+'%','Completed this month'],[st.strength+'%','Strength, last 30 days']]
+  // wrapped.js loads after this script, so the first draw at start up can run before it.
+  const ready=typeof window.dnyJoinedKey==='function';
+  const joined=ready?parseKey(window.dnyJoinedKey()).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}):'';
+  if(ready)window.dnyFetchJoined();
+  $('sum-grid').innerHTML=[[st.streak,'Day streak'],[joined,'Date joined'],[st.rate+'%','Completed this month'],[st.strength+'%','Strength, last 30 days']]
     .map(c=>'<div class="sum-card"><div class="sum-val">'+c[0]+'</div><div class="sum-lbl">'+c[1]+'</div></div>').join('');
   // This month first, then every earlier month with records, up to 12.
   const now=TODAY_KEY.slice(0,7),first=(Object.keys(S.history).sort()[0]||TODAY_KEY).slice(0,7);

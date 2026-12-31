@@ -44,7 +44,7 @@ async function fetchJoined(){
     const t=r.ok&&r.json&&r.json.created_at;
     if(!t){JOIN_TRIED=false;return;}
     const k=dateStr(new Date(t));
-    if(k<joinedKey()){S.joined=k;save();if(ST.open)refresh();}
+    if(k<joinedKey()){S.joined=k;save();renderSummary();if(ST.open)refresh();}
   }catch(e){JOIN_TRIED=false;}
 }
 
@@ -606,6 +606,11 @@ document.addEventListener('keydown',e=>{
 });
 
 window.addEventListener('resize',()=>{if(ST.open)showSky(ST.list[ST.i].sky);});
+
+// The You tab shows the same join date.
+window.dnyJoinedKey=joinedKey;
+window.dnyFetchJoined=fetchJoined;
+if(started)renderSummary();
 
 // ----- card on Today -----
 const slot=document.createElement('div');
