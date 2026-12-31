@@ -714,6 +714,9 @@ html.fonts-ok .sp-credit{animation:fade-in .5s ease forwards}
 .tb-mini{font-size:16px;font-weight:600;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s;text-align:center;white-space:nowrap}
 .screen.scrolled .tb-mini{opacity:1;transform:none}
 .lg-head{padding:6px 18px 12px}
+.lg-row-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gear-btn{width:40px;height:40px;flex:none}
+.gear-btn .ic{width:20px;height:20px}
 .lg-title{font-family:'Lora',Georgia,serif;font-size:30px;font-weight:700;line-height:1.15;overflow-wrap:anywhere}
 .lg-sub{font-size:13px;color:var(--t3);margin-top:3px}
 .av-btn{position:relative;width:40px;height:40px;border-radius:50%;overflow:hidden;background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent-line);display:flex;align-items:center;justify-content:center;font-family:'Lora',Georgia,serif;font-weight:700;font-size:14px;flex-shrink:0}
@@ -1392,7 +1395,7 @@ const SPLASH_MSGS={
     <!-- PROFILE -->
     <div class="screen" id="s-profile">
       <div class="topbar"><div class="tb-side"></div><div class="tb-mini">You</div><div class="tb-side tb-r"></div></div>
-      <div class="lg-head"><div class="lg-title">You</div></div>
+      <div class="lg-head lg-row-h"><div class="lg-title">You</div><button class="icon-btn gear-btn" data-act="goto" data-tab="settings" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button></div>
       <div class="profile-hero">
         <button class="avatar-lg" data-act="pick-avatar" aria-label="Change photo">
           <span id="avatar-lg-ini">DY</span>
@@ -1415,6 +1418,12 @@ const SPLASH_MSGS={
       <div class="bdg-row" id="bdg-row"></div>
       <div class="sheet-note" style="margin:6px 18px 0">A good day is 80% or more of your planned habits. Get 20 good days to earn the month's badge.</div>
       <div class="gap"></div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="screen" id="s-settings">
+      <div class="topbar"><div class="tb-side"><button class="tb-back" data-act="settings-back" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button></div><div class="tb-mini">Settings</div><div class="tb-side tb-r"></div></div>
+      <div class="lg-head"><div class="lg-title">Settings</div></div>
       <div class="settings-g-lbl">Customise</div>
       <div class="card settings-list">
         <button class="settings-row" data-act="open-sheet" data-sheet="sh-habits"><div class="settings-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div><div class="settings-lbl">Manage habits<span style="display:block;font-size:11px;color:var(--t3);margin-top:1px">Add, edit or delete</span></div><div class="settings-arr">›</div></button>
@@ -1424,7 +1433,6 @@ const SPLASH_MSGS={
         <button class="settings-row" data-act="open-sheet" data-sheet="sh-rest"><div class="settings-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></div><div class="settings-lbl">Rest days<span id="rest-sub" style="display:block;font-size:11px;color:var(--t3);margin-top:1px">None</span></div><div class="settings-arr">›</div></button>
         <button class="settings-row" data-act="open-sheet" data-sheet="sh-lock"><div class="settings-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><div class="settings-lbl">App lock<span id="lock-sub" style="display:block;font-size:11px;color:var(--t3);margin-top:1px">Off</span></div><div class="settings-arr">›</div></button>
         <button class="settings-row" data-act="start-tour"><div class="settings-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg></div><div class="settings-lbl">App tour</div><div class="settings-arr">›</div></button>
-        <button class="settings-row" data-act="goto" data-tab="settings"><div class="settings-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div><div class="settings-lbl">Settings<span style="display:block;font-size:11px;color:var(--t3);margin-top:1px">Support, rating, sharing and more</span></div><div class="settings-arr">›</div></button>
       </div>
       <div class="gap"></div>
       <div class="settings-g-lbl">Your data</div>
@@ -1435,12 +1443,7 @@ const SPLASH_MSGS={
         <button class="settings-row" data-act="open-sheet" data-sheet="sh-delete"><div class="settings-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/><line x1="17" y1="3" x2="22" y2="8"/><line x1="22" y1="3" x2="17" y2="8"/></svg></div><div class="settings-lbl danger-txt">Delete account</div><div class="settings-arr">›</div></button>
       </div>
       <div class="gap"></div>
-    </div>
-
-    <!-- SETTINGS -->
-    <div class="screen" id="s-settings">
-      <div class="topbar"><div class="tb-side"><button class="tb-back" data-act="settings-back" aria-label="Back"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button></div><div class="tb-mini">Settings</div><div class="tb-side tb-r"></div></div>
-      <div class="lg-head"><div class="lg-title">Settings</div></div>
+      <div class="settings-g-lbl">Support</div>
       <div class="card settings-list">
         <button class="settings-row" data-act="mail-bugs"><div class="settings-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="settings-lbl">Bugs and feedback<span style="display:block;font-size:11px;color:var(--t3);margin-top:1px">Report a problem or share an idea</span></div><div class="settings-arr">›</div></button>
         <button class="settings-row" data-act="mail-contact"><div class="settings-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></div><div class="settings-lbl">Contact us<span style="display:block;font-size:11px;color:var(--t3);margin-top:1px">Private support</span></div><div class="settings-arr">›</div></button>
@@ -1740,6 +1743,7 @@ const SPLASH_MSGS={
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/></svg><span>Summary cards in You. Streak, check ins, this month and strength.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 8 5-3 5 3-2-8"/></svg><span>Monthly challenge. Get 20 good days to earn a badge.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"/></svg><span>League in Sharing. It opens at 15 members, so invite people. All members will see your first name and weekly score.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg><span>Settings icon beside You. Customise and Your data moved there.</span></li>
         </ul>
       </div>
       <div class="wn-foot">
@@ -3522,7 +3526,7 @@ function renderLeague(){
   if(!getAuth()||!d){box.innerHTML='';return;}
   if(!d.open){
     const left=Math.max(0,d.need-d.members);
-    box.innerHTML='<div class="card lg-card"><div class="lg-name">League is locked</div><div class="lg-sub">It opens at '+(+d.need)+' members. We are '+(+d.members)+' now. Share DNY with '+left+' more '+(left===1?'person':'people')+' so we can unlock it.</div>'
+    box.innerHTML='<div class="card lg-card"><div class="lg-name">League is locked</div><div class="lg-sub">It opens at '+(+d.need)+' members. Share DNY with '+left+' more '+(left===1?'person':'people')+' so we can unlock it.</div>'
       +'<div class="lg-bar"><i style="width:'+Math.min(100,Math.round(d.members/d.need*100))+'%"></i></div>'
       +'<button class="sheet-btn" data-act="league-share">Share DNY</button></div>';
     return;
@@ -3973,7 +3977,7 @@ function setPushState(st){
   const times=['morning','evening'].filter(k=>prefs[k].enabled).map(k=>fmtTime(clampTime(prefs[k].time)));
   const txt={
     off:'Turn on a reminder to get a notification on your phone, even when DNY is closed.',
-    signin:'Sign in under Profile, then Cloud sync. Your phone reminders start after that.',
+    signin:'Sign in under Settings, then Cloud sync. Your phone reminders start after that.',
     install:'On iPhone, add DNY to your Home Screen and open it from there. Then turn the reminder on.',
     unsupported:'This browser cannot send phone reminders. A banner shows while DNY is open.',
     blocked:'Notifications are blocked for DNY. Allow them in your phone settings.',
@@ -4841,7 +4845,7 @@ const TOUR=[
   {tab:'progress',sel:'#nav-progress',t:'Progress',d:'Your streaks, reports and daily score. Fix missed habits from the last 7 days here.'},
   {tab:'today',sel:'#s-today .shortcuts',t:'Focus and Plan',d:'Start a focus timer, write your evening reflection or add reminders. Swipe right to go back.'},
   {tab:'sharing',sel:'#nav-sharing',t:'Sharing',d:'Invite friends and family. See their streaks and do shared habits together.'},
-  {tab:'profile',sel:'#nav-profile',t:'You',d:'Notifications, theme, rest days, settings, cloud sync and your habits are here.'}
+  {tab:'profile',sel:'#nav-profile',t:'You',d:'Your summary and badges. Tap the settings icon for your habits, notifications, theme and cloud sync.'}
 ];
 let TOUR_I=0;
 function startTour(){
