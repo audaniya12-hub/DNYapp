@@ -1743,7 +1743,7 @@ const SPLASH_MSGS={
         <ul class="wn-items">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/></svg><span>Summary cards in You. Streak, check ins, this month and strength.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 8 5-3 5 3-2-8"/></svg><span>Monthly challenge. Get 20 good days to earn a badge.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"/></svg><span>League in Sharing. It opens at 15 members, so invite people. All members will see your first name and weekly score.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"/></svg><span>League in Sharing. It opens when 15 people have a 3 day streak. League members see your first name and weekly score.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg><span>Settings icon beside You. Customise and Your data moved there.</span></li>
         </ul>
       </div>
@@ -3529,20 +3529,24 @@ function renderLeague(){
   if(!getAuth()||!d){box.innerHTML='';return;}
   if(!d.open){
     const left=Math.max(0,d.need-d.members);
-    box.innerHTML='<div class="card lg-card"><div class="lg-name">League is locked</div><div class="lg-sub">It opens at '+(+d.need)+' members. Share DNY with '+left+' more '+(left===1?'person':'people')+' so we can unlock it.</div>'
+    box.innerHTML='<div class="card lg-card"><div class="lg-name">League is locked</div><div class="lg-sub">It opens when '+(+d.need)+' people have a 3 day streak. Share DNY with '+left+' more '+(left===1?'person':'people')+' and keep your streak going so we can unlock it.</div>'
       +'<div class="lg-bar"><i style="width:'+Math.min(100,Math.round(d.members/d.need*100))+'%"></i></div>'
       +'<button class="sheet-btn" data-act="league-share">Share DNY</button></div>';
     return;
   }
+  if(d.joined===false){
+    box.innerHTML='<div class="card lg-card"><div class="lg-name">Join the league</div><div class="lg-sub">Reach a 3 day streak to join this week.</div></div>';
+    return;
+  }
   const t=Math.max(0,Math.min(4,+d.tier||0)),top=t<4;
   box.innerHTML='<div class="card lg-card"><div class="lg-name">'+LEAGUES[t]+' League</div><div class="lg-sub">'
-    +(top?'Top 5 move up to '+LEAGUES[t+1]+'. ':'You are in the highest league. ')+dayWord(+d.days_left)+' left. Ranked by the share of planned habits you complete on the day. All members see your first name and score.</div>'
+    +(top?'Top 5 move up to '+LEAGUES[t+1]+'. ':'You are in the highest league. ')+dayWord(+d.days_left)+' left. Ranked by the share of planned habits you complete on the day. League members see your first name and score.</div>'
     +(d.rows||[]).map((r,i)=>'<div class="lg-row'+(r.me?' me':'')+(top&&i<5&&r.rate>0?' up':'')+'"><span class="lg-pos">'+(i+1)+'</span><div class="sh-av">'+esc(initialOf(r.name))+'</div><span class="lg-who">'+esc(r.name)+(r.me?' (You)':'')+'</span><b>'+(+r.rate)+'%</b></div>').join('')+'</div>';
 }
 async function shareLeague(){
   const d=LG.data||{},left=Math.max(0,(d.need||15)-(d.members||0));
   const url='https://dnyapp.vercel.app/';
-  const text='Join me on DNY and create an account. We need '+left+' more '+(left===1?'person':'people')+' to unlock the league.';
+  const text='Join me on DNY and create an account. Keep a 3 day streak with me. We need '+left+' more '+(left===1?'person':'people')+' to unlock the league.';
   try{if(navigator.share){await navigator.share({title:'DNY',text,url});return;}}
   catch(e){if(e&&e.name==='AbortError')return;}
   try{await navigator.clipboard.writeText(text+' '+url);toast('Message copied');}
