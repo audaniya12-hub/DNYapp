@@ -121,7 +121,7 @@ begin
     on conflict (user_id) do update set tier = excluded.tier;
     wk := wk + 7;
   end loop;
-  update public.dny_league_state set week = wk;
+  update public.dny_league_state set week = wk where id;
   select coalesce((select tier from public.dny_league_tiers where user_id = uid), 0) into my_tier;
   return jsonb_build_object('open', true, 'members', n, 'need', need, 'tier', my_tier,
     'days_left', monday + 7 - today,
