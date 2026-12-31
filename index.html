@@ -441,6 +441,28 @@ html.fonts-ok .sp-credit{animation:fade-in .5s ease forwards}
 .settings-arr{font-size:16px;color:var(--t3)}
 .danger-txt{color:var(--danger)}
 
+/* ===== SUMMARY, BADGES, LEAGUE ===== */
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 18px}
+.sum-card{background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+.sum-val{font-family:'Lora',Georgia,serif;font-size:24px;font-weight:600;color:var(--accent)}
+.sum-lbl{font-size:12px;color:var(--t2);margin-top:2px}
+.bdg-row{display:flex;gap:10px;overflow-x:auto;padding:0 18px 4px;scrollbar-width:none}
+.bdg{flex:0 0 92px;background:var(--s1);border:1px solid var(--line);border-radius:var(--r);padding:12px 6px;text-align:center}
+.bdg.now{border-color:var(--accent-line);background:var(--accent-dim)}
+.bdg svg{width:48px;height:54px;display:block;margin:0 auto 6px}
+.bdg-m{font-size:13px;font-weight:600}
+.bdg-s{font-size:11px;color:var(--t3);margin-top:1px}
+.lg-card{margin:0 18px 16px;padding:16px}
+.lg-name{font-family:'Lora',Georgia,serif;font-size:19px;font-weight:600}
+.lg-sub{font-size:13px;color:var(--t2);margin:4px 0 12px;line-height:1.5}
+.lg-bar{height:8px;border-radius:99px;background:var(--s4);overflow:hidden;margin-bottom:12px}
+.lg-bar i{display:block;height:100%;background:var(--accent)}
+.lg-row{display:flex;align-items:center;gap:10px;padding:10px 8px;border-top:1px solid var(--line);font-size:14px}
+.lg-row.me{background:var(--accent-dim);border-radius:var(--r-sm)}
+.lg-pos{width:22px;font-weight:700;color:var(--t3)}
+.lg-row.up .lg-pos{color:var(--accent)}
+.lg-who{flex:1;min-width:0;overflow-wrap:anywhere}
+
 /* ===== SELECT MODE (Manage habits) ===== */
 .sel-chk{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--t3);flex-shrink:0;display:flex;align-items:center;justify-content:center}
 .sel-chk.on{background:var(--accent);border-color:var(--accent)}
@@ -1314,6 +1336,7 @@ const SPLASH_MSGS={
     <div class="screen" id="s-sharing">
       <div class="topbar"><div class="tb-side"></div><div class="tb-mini">Sharing</div><div class="tb-side tb-r"></div></div>
       <div class="lg-head"><div class="lg-title">Sharing</div></div>
+      <div id="league-body"></div>
       <div id="sharing-body"></div>
     </div>
 
@@ -1384,6 +1407,13 @@ const SPLASH_MSGS={
         <div class="why-lbl">My why</div>
         <div class="why-txt" id="why-disp">Tap to add your reason.</div>
       </button>
+      <div class="gap"></div>
+      <div class="settings-g-lbl">Summary</div>
+      <div class="sum-grid" id="sum-grid"></div>
+      <div class="gap"></div>
+      <div class="settings-g-lbl">Monthly challenge</div>
+      <div class="bdg-row" id="bdg-row"></div>
+      <div class="sheet-note" style="margin:6px 18px 0">A good day is 80% or more of your planned habits. Get 20 good days to earn the month's badge.</div>
       <div class="gap"></div>
       <div class="settings-g-lbl">Customise</div>
       <div class="card settings-list">
@@ -1699,18 +1729,17 @@ const SPLASH_MSGS={
   <div class="wn-card" id="wn-card" data-view="main" role="dialog" aria-modal="true" aria-label="What is new">
     <div class="wn-panel" id="wn-main">
       <div class="wn-hero">
-        <div class="wn-col"><b>Your year</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><rect x="26" y="14" width="48" height="72" rx="10" fill="#fff" stroke="#D9CFB8" stroke-width="2"/><path d="M50 30l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#3E8C70"/></svg></div>
-        <div class="wn-col"><b>Your type</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><rect x="26" y="14" width="48" height="72" rx="10" fill="#fff" stroke="#D9CFB8" stroke-width="2"/><circle cx="50" cy="46" r="15" fill="#E7F1EC"/><path d="M43 53c0-12 8-16 16-16 0 11-5 17-16 16z" fill="#3E8C70"/><rect x="36" y="68" width="28" height="6" rx="3" fill="#3E8C70"/></svg></div>
-        <div class="wn-col"><b>Share card</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><rect x="26" y="14" width="48" height="72" rx="10" fill="#fff" stroke="#D9CFB8" stroke-width="2"/><rect x="34" y="24" width="32" height="14" rx="4" fill="#3E8C70"/><rect x="34" y="43" width="14" height="14" rx="4" fill="#E7F1EC"/><rect x="52" y="43" width="14" height="14" rx="4" fill="#E7F1EC"/><rect x="34" y="65" width="32" height="10" rx="5" fill="#3E8C70"/></svg></div>
+        <div class="wn-col"><b>Summary</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><g fill="#2F6B55"><rect x="22" y="24" width="26" height="24" rx="6"/><rect x="52" y="24" width="26" height="24" rx="6" opacity=".6"/><rect x="22" y="52" width="26" height="24" rx="6" opacity=".6"/><rect x="52" y="52" width="26" height="24" rx="6"/></g></svg></div>
+        <div class="wn-col"><b>Badges</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><path d="M32 20h36a5 5 0 0 1 5 5v40L50 82 27 65V25a5 5 0 0 1 5-5z" fill="#2F6B55"/><path d="M38 49l8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="wn-col"><b>League</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><g fill="#2F6B55"><rect x="22" y="52" width="17" height="28" rx="3" opacity=".6"/><rect x="42" y="32" width="17" height="48" rx="3"/><rect x="62" y="60" width="17" height="20" rx="3" opacity=".4"/></g></svg></div>
       </div>
       <div class="wn-body">
-        <div class="wn-ver">Update Dec 2026 · Latest</div>
-        <h2 class="wn-h">See your year with DNY</h2>
+        <div class="wn-ver">Update Jan 2027 · Latest</div>
+        <h2 class="wn-h">Your progress, at a glance</h2>
         <ul class="wn-items">
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg><span>DNY Wrapped. Your year as a story. Find it on Today from 15 December to 31 January.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>Your numbers. See your join date, check ins, best day, streaks, habit areas, your top habits and keepsake habit cards.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Habit personality. DNY names your style from your own records.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8h16v-8"/><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/></svg><span>Share. Send your check ins, top habits, habit cards and final summary card.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/></svg><span>Summary cards in You. Streak, check ins, this month and strength.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 8 5-3 5 3-2-8"/></svg><span>Monthly challenge. Get 20 good days to earn a badge.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"/></svg><span>League in Sharing. It opens at 15 members, so invite people. All members will see your first name and weekly score.</span></li>
         </ul>
       </div>
       <div class="wn-foot">
@@ -1723,6 +1752,7 @@ const SPLASH_MSGS={
       <div class="wn-body">
         <h2 class="wn-h" style="margin-bottom:6px">Release history</h2>
         <div class="wn-ver">Earlier updates to DNY.</div>
+        <div class="wn-vh">Update Dec 2026, see your year with DNY</div><ul class="wn-bul"><li>DNY Wrapped. Your year as a story, on Today from 15 December to 31 January.</li><li>Your numbers, habit personality and share cards.</li></ul>
         <div class="wn-vh">Update 16 Nov 2026, lock your app and fix your days</div><ul class="wn-bul"><li>App lock. Turn on a 4 or 6 digit PIN in You. DNY asks for it every time you open the app. Forgot your PIN? Your account password sets a new one.</li><li>Edit past days. Fix or fill in the last 7 days from Progress. Your streak and score update like a live check in.</li><li>Starter habits. A new account with no habits now shows three easy habits to tap and add.</li><li>Delete account. Remove your account and cloud data from You. Your password is needed.</li><li>One place for missed habits. The Yesterday evening card is gone. Use Edit on any of the last 7 days in Progress, including yesterday.</li></ul>
         <div class="wn-vh">Update 15 Nov 2026, swipe to move around</div><ul class="wn-bul"><li>Swipe between tabs. Swipe left or right to move between Today, Progress, Sharing and You.</li><li>Swipe down to close. Manage habits, Name and my why, Appearance, Notifications, Rest days, Cloud sync and Backup now close with a swipe down.</li><li>Back to Today. On You, pull down from the top to go straight to Today.</li><li>Plan swipe fixed. Swipe right now works anywhere on Plan, even over the text boxes.</li><li>Sharing order. Highlights now sit at the bottom of Sharing.</li></ul>
         <div class="wn-vh">Update 15 Nov 2026, refresh and swipe back</div><ul class="wn-bul"><li>Pull to refresh. Pull any screen down to check for updates, sync and redraw.</li><li>Swipe right to go back from Focus, Plan and Settings.</li><li>Focus and Plan moved to the bottom of Today. The streak header scrolls away. Remember your why left Today.</li><li>Status bar. Light mode now shows dark time and signal.</li></ul><div class="wn-vh">Update 15 Nov 2026, new Today</div><ul class="wn-bul"><li>New header with your streak and week. Ticks mark the days you did a habit.</li><li>Greeting on open. It shows when you open the app.</li><li>Focus and Plan became shortcuts. Your profile became the You tab.</li></ul><div class="wn-vh">Update 15 Nov 2026, bottom bar</div><ul class="wn-bul"><li>Floating bar. The tab bar floats just above the home indicator, with your habits showing behind it.</li><li>Full screen. New iPhone installs fill the screen to the bottom edge.</li><li>Clear scrolling. The last item on every screen stops just above the bar.</li></ul><div class="wn-vh">Update 13 Nov 2026</div><ul class="wn-bul"><li>Settings. Open it from your Profile to report a bug, contact support, rate DNY and share the app.</li><li>Notifications. Reminders in your Profile now has a new name.</li><li>Pause during menstruation. Women can pause from the Progress tab. Your streak stays safe and no freeze is used.</li><li>Gender. Pick male or female once. DNY shows options that fit you.</li></ul><div class="wn-vh">Update 12 Nov 2026</div><ul class="wn-bul"><li>Streak freezes. You get 2 each week. A freeze covers a missed day while a streak runs. They refill every Monday.</li><li>Streak alerts at 9 pm, 10 pm and 11 pm if you have not checked in.</li><li>A weekly report notification every Monday at 8:00 am.</li><li>Sharing. Invite friends and family with a code. See their streaks and daily progress, and build shared habits.</li></ul><div class="wn-vh">Update 29 Oct 2026</div><ul class="wn-bul"><li>Reminders on the Plan page, like the iPhone Reminders app, with Today, Scheduled, All and Urgent views.</li><li>Your reminders sync through cloud sync.</li></ul><div class="wn-vh">Update 22 Oct 2026</div><ul class="wn-bul"><li>An Afternoon section on Today, with a part of the day picker for each habit.</li><li>A quiet rhythm card on Progress. It shows your last 7 days with a short note for the day.</li></ul>
@@ -2266,7 +2296,7 @@ function goTo(t){
   if(t==='progress')renderProgress();
   if(t==='focus')renderFocus();
   if(t==='plan')renderPlan();
-  if(t==='sharing')loadSharing();
+  if(t==='sharing'){loadSharing();loadLeague();}
   if(t==='profile')renderProfile();
 }
 document.querySelectorAll('.screen').forEach(sc=>{
@@ -3395,6 +3425,7 @@ function renderProfile(){
   setText('why-disp',S.why||'Tap to add your reason.');
   setText('rest-sub',restSubText());
   setText('avatar-lg-ini',initials(S.name));
+  renderSummary();
   document.querySelectorAll('.av-ini').forEach(e=>{e.textContent=initials(S.name);e.classList.toggle('hidden',!!S.avatar);});
   document.querySelectorAll('.av-img').forEach(e=>{if(S.avatar){e.src=S.avatar;e.classList.remove('hidden');}else e.classList.add('hidden');});
   const img=$('avatar-lg-img');
@@ -3434,6 +3465,81 @@ function onAvatar(input){
   img.onerror=()=>{URL.revokeObjectURL(url);toast('Could not read that image');};
   img.src=url;
   input.value='';
+}
+
+// ===== SUMMARY AND MONTHLY BADGES =====
+const GOOD_DAY=80,BADGE_DAYS=20;
+const BADGE_COL=['#C9A45C','#5F9EA8','#6E9E5A','#B0788A','#7C86B8','#C28A5E','#4F9B80','#8F7BA8','#A0935A','#B9725F','#6B8CAE','#2F6B55'];
+function summaryStats(){
+  let checks=0;
+  Object.values(S.hlog).forEach(d=>Object.values(d||{}).forEach(v=>{if(v===1||v===2)checks++;}));
+  // Today counts only once something is ticked, so a new morning does not pull the numbers down.
+  const counts=k=>S.history[k]!=null&&(k<TODAY_KEY||S.history[k]>0);
+  const month=Object.keys(S.history).filter(k=>k.slice(0,7)===TODAY_KEY.slice(0,7)&&counts(k));
+  const rate=month.length?Math.round(month.reduce((t,k)=>t+S.history[k],0)/month.length):0;
+  const days=lastKeys(30).filter(counts);
+  const strength=days.length?Math.round(days.filter(k=>S.history[k]>0).length/days.length*100):0;
+  return {streak:calcStreaks().cur,checks,rate,strength};
+}
+function goodDays(m){return Object.keys(S.history).filter(k=>k.slice(0,7)===m&&S.history[k]>=GOOD_DAY).length;}
+function badgeSvg(col,earned){
+  return '<svg viewBox="0 0 48 54" aria-hidden="true"><path d="M8 2h32a6 6 0 0 1 6 6v30L24 52 2 38V8a6 6 0 0 1 6-6z" fill="'+(earned?col:'var(--s4)')+'"/>'
+    +(earned?'<path d="M14 26l7 7 13-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>':'<circle cx="24" cy="25" r="7" fill="'+col+'" opacity=".7"/>')+'</svg>';
+}
+function renderSummary(){
+  const st=summaryStats();
+  $('sum-grid').innerHTML=[[st.streak,'Day streak'],[st.checks,'Total check ins'],[st.rate+'%','Completed this month'],[st.strength+'%','Strength, last 30 days']]
+    .map(c=>'<div class="sum-card"><div class="sum-val">'+c[0]+'</div><div class="sum-lbl">'+c[1]+'</div></div>').join('');
+  // This month first, then every earlier month with records, up to 12.
+  const now=TODAY_KEY.slice(0,7),first=(Object.keys(S.history).sort()[0]||TODAY_KEY).slice(0,7);
+  let h='';
+  for(let i=0;i<12;i++){
+    const d=parseKey(now+'-15');d.setMonth(d.getMonth()-i);
+    const m=dateStr(d).slice(0,7);
+    if(m<first)break;
+    const g=goodDays(m),won=g>=BADGE_DAYS;
+    const label=d.toLocaleDateString('en-GB',{month:'short'})+(m.slice(0,4)===now.slice(0,4)?'':' '+m.slice(2,4));
+    h+='<div class="bdg'+(i===0?' now':'')+'">'+badgeSvg(BADGE_COL[d.getMonth()],won)+'<div class="bdg-m">'+label+'</div><div class="bdg-s">'+(won?'Earned':g+' of '+BADGE_DAYS)+'</div></div>';
+  }
+  $('bdg-row').innerHTML=h;
+}
+
+// ===== LEAGUE =====
+const LEAGUES=['Seed','Sprout','Sapling','Tree','Forest'];
+let LG={data:null,uid:''};
+async function loadLeague(){
+  if(!getAuth()){LG={data:null,uid:''};renderLeague();return;}
+  if(LG.uid!==myId())LG={data:null,uid:myId()};
+  renderLeague();
+  await syncProgress();
+  const r=await shRpc('dny_league_overview');
+  // Keep the last good board when offline. Hide the card if the server has no league yet.
+  if(r.ok&&r.json&&typeof r.json==='object')LG.data=r.json;
+  renderLeague();
+}
+function renderLeague(){
+  const box=$('league-body'),d=LG.data;
+  if(!getAuth()||!d){box.innerHTML='';return;}
+  if(!d.open){
+    const left=Math.max(0,d.need-d.members);
+    box.innerHTML='<div class="card lg-card"><div class="lg-name">League is locked</div><div class="lg-sub">It opens at '+(+d.need)+' members. We are '+(+d.members)+' now. Share DNY with '+left+' more '+(left===1?'person':'people')+' so we can unlock it.</div>'
+      +'<div class="lg-bar"><i style="width:'+Math.min(100,Math.round(d.members/d.need*100))+'%"></i></div>'
+      +'<button class="sheet-btn" data-act="league-share">Share DNY</button></div>';
+    return;
+  }
+  const t=Math.max(0,Math.min(4,+d.tier||0)),top=t<4;
+  box.innerHTML='<div class="card lg-card"><div class="lg-name">'+LEAGUES[t]+' League</div><div class="lg-sub">'
+    +(top?'Top 5 move up to '+LEAGUES[t+1]+'. ':'You are in the highest league. ')+dayWord(+d.days_left)+' left. Ranked by the share of planned habits you complete on the day. All members see your first name and score.</div>'
+    +(d.rows||[]).map((r,i)=>'<div class="lg-row'+(r.me?' me':'')+(top&&i<5&&r.rate>0?' up':'')+'"><span class="lg-pos">'+(i+1)+'</span><div class="sh-av">'+esc(initialOf(r.name))+'</div><span class="lg-who">'+esc(r.name)+(r.me?' (You)':'')+'</span><b>'+(+r.rate)+'%</b></div>').join('')+'</div>';
+}
+async function shareLeague(){
+  const d=LG.data||{},left=Math.max(0,(d.need||15)-(d.members||0));
+  const url='https://dnyapp.vercel.app/';
+  const text='Join me on DNY and create an account. We need '+left+' more '+(left===1?'person':'people')+' to unlock the league.';
+  try{if(navigator.share){await navigator.share({title:'DNY',text,url});return;}}
+  catch(e){if(e&&e.name==='AbortError')return;}
+  try{await navigator.clipboard.writeText(text+' '+url);toast('Message copied');}
+  catch(e){toast('Share this link: dnyapp.vercel.app');}
 }
 
 // ===== BACKUP =====
@@ -4716,7 +4822,7 @@ function arrangeMove(id,dir){
 }
 
 // ===== APP TOUR AND WHAT'S NEW =====
-const APP_VER='2026-12-19.1';
+const APP_VER='2027-01-01.1';
 function markSeen(){try{localStorage.setItem('dny-seen',APP_VER);}catch(e){}}
 function wnView(v){
   $('wn-card').dataset.view=v;
@@ -5138,6 +5244,7 @@ const ACTIONS={
   'mail-bugs':()=>mailTo('DNY bug or feedback','Tell us what happened or what you would like to see.'),
   'mail-contact':()=>mailTo('DNY support','How can we help?'),
   'share-app':()=>shareApp(),
+  'league-share':()=>shareLeague(),
   'open-rate':()=>openRate(),
   'rate-star':el=>setRate(+el.dataset.n),
   'rate-send':()=>sendRating(),

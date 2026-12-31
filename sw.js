@@ -1,4 +1,4 @@
-const CACHE = 'dny-v48';
+const CACHE = 'dny-v49';
 const ASSETS = ['./', './index.html', './wrapped.js', './manifest.json', './icon.png'];
 
 self.addEventListener('install', e => {
