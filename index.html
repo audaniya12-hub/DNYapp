@@ -1732,10 +1732,9 @@ const SPLASH_MSGS={
 <div class="overlay" id="sh-whatsnew" data-act="overlay-close">
   <div class="wn-card" id="wn-card" data-view="main" role="dialog" aria-modal="true" aria-label="What is new">
     <div class="wn-panel" id="wn-main">
-      <div class="wn-hero">
+      <div class="wn-hero" style="grid-template-columns:repeat(2,1fr)">
         <div class="wn-col"><b>Summary</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><g fill="#2F6B55"><rect x="22" y="24" width="26" height="24" rx="6"/><rect x="52" y="24" width="26" height="24" rx="6" opacity=".6"/><rect x="22" y="52" width="26" height="24" rx="6" opacity=".6"/><rect x="52" y="52" width="26" height="24" rx="6"/></g></svg></div>
         <div class="wn-col"><b>Badges</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><path d="M32 20h36a5 5 0 0 1 5 5v40L50 82 27 65V25a5 5 0 0 1 5-5z" fill="#2F6B55"/><path d="M38 49l8 8 16-17" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div class="wn-col"><b>League</b><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="52" r="36" fill="#2F6B55" opacity=".10"/><g fill="#2F6B55"><rect x="22" y="52" width="17" height="28" rx="3" opacity=".6"/><rect x="42" y="32" width="17" height="48" rx="3"/><rect x="62" y="60" width="17" height="20" rx="3" opacity=".4"/></g></svg></div>
       </div>
       <div class="wn-body">
         <div class="wn-ver">Update Jan 2027 · Latest</div>
@@ -1743,7 +1742,6 @@ const SPLASH_MSGS={
         <ul class="wn-items">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/></svg><span>Summary cards in You. Streak, date joined, this month and strength.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M9 14l-2 8 5-3 5 3-2-8"/></svg><span>Monthly challenge. Get 20 good days to earn a badge.</span></li>
-          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M12 20V4M20 20v-7"/></svg><span>League in Sharing. It opens when 15 people have a 3 day streak. League members see your first name and weekly score.</span></li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/></svg><span>Settings icon beside You. Customise and Your data moved there.</span></li>
         </ul>
       </div>
@@ -3516,7 +3514,10 @@ function renderSummary(){
 // ===== LEAGUE =====
 const LEAGUES=['Seed','Sprout','Sapling','Tree','Forest'];
 let LG={data:null,uid:''};
+// The league is hidden for now. Set this to true to show it again.
+const LEAGUE_ON=false;
 async function loadLeague(){
+  if(!LEAGUE_ON)return;
   if(!getAuth()){LG={data:null,uid:''};renderLeague();return;}
   if(LG.uid!==myId())LG={data:null,uid:myId()};
   renderLeague();
